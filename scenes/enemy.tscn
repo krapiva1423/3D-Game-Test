@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://j3c0pdjkgrwi"]
+
+[ext_resource type="PackedScene" uid="uid://bicorb7we351t" path="res://art/mob.glb" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://nf5jk4jyno6b" path="res://scenes/enemy.gd" id="1_md0e3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_md0e3"]
+size = Vector3(1.6953125, 0.9324951, 2.1497803)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1304067671]
+script = ExtResource("1_md0e3")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1929446746]
+
+[node name="Mesh" parent="Pivot" unique_id=105557977 instance=ExtResource("1_7p1mj")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1733967091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29088426, 0.17156982)
+shape = SubResource("BoxShape3D_md0e3")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=450867138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23911285, 0)
+aabb = AABB(-1.2440352, -0.62405676, -1.4598761, 2.4880705, 1.3701838, 3.5252209)
