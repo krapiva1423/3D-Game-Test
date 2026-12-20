@@ -30,11 +30,13 @@ script = ExtResource("1_0wfyh")
 enemy_scene = ExtResource("2_sugp2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2009981081]
-transform = Transform3D(0.93440485, 0.13656262, -0.32899576, 0.056220725, 0.8554789, 0.5147767, 0.3517482, -0.49950624, 0.791686, 0, 10, 0)
+transform = Transform3D(0.93440485, 0.13656262, -0.32899576, 0.07463132, 0.82804173, 0.55567706, 0.34830692, -0.5437807, 0.7635345, 0, 10, 0)
 shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=414754560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 4
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1405490214]
 shape = SubResource("BoxShape3D_7dm0k")
@@ -51,6 +53,7 @@ transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
 projection = 1
 size = 19.0
+far = 200.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1181195284]
 
@@ -94,7 +97,7 @@ mesh = SubResource("CylinderMesh_0wfyh")
 curve = SubResource("Curve3D_0wfyh")
 
 [node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath" unique_id=689986971]
-transform = Transform3D(0.00042696396, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 0.00042696396, -17.026684, 0, -12.966992)
+transform = Transform3D(0.00042696382, 0, -0.9999995, 0, 1, 0, 0.9999995, 0, 0.00042696382, -17.026684, 0, -12.966992)
 
 [node name="EnemyTimer" type="Timer" parent="." unique_id=1842478714]
 wait_time = 0.5

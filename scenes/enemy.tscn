@@ -4,9 +4,11 @@
 [ext_resource type="Script" uid="uid://nf5jk4jyno6b" path="res://scenes/enemy.gd" id="1_md0e3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_md0e3"]
-size = Vector3(1.6953125, 0.9324951, 2.1497803)
+size = Vector3(1.6953125, 1.3381958, 2.1497803)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1304067671]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_md0e3")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1929446746]
@@ -14,7 +16,7 @@ script = ExtResource("1_md0e3")
 [node name="Mesh" parent="Pivot" unique_id=105557977 instance=ExtResource("1_7p1mj")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1733967091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29088426, 0.17156982)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4937346, 0.17156982)
 shape = SubResource("BoxShape3D_md0e3")
 
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=450867138]

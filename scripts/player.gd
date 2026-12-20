@@ -2,21 +2,34 @@ extends CharacterBody3D
 
 @export var speed: float = 14
 @export var fall_acceleration: float = 75
+@export var jump_force: float = 20
+@export var bounce_force: float = 16
 
 @onready var player: CharacterBody3D = $"."
 @onready var pivot: Node3D = $Pivot
 
 var target_velocity: Vector3 = Vector3.ZERO
 
-#if input_mode_joystick:
-#		var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-#		velocity = direction * speed
-
 func _physics_process(delta: float) -> void:
 	var direction: Vector3 = Vector3.ZERO
 	
 	direction.x += Input.get_axis("move_left", "move_right")
 	direction.z += Input.get_axis("move_forward", "move_back")
+	
+	if is_on_floor() and Input.is_action_just_pressed("jump"):
+		target_velocity.y = jump_force
+		
+	for i in range(get_slide_collision_count()):
+		var collision = get_slide_collision(i)
+		if collision.get_collider() == null:
+			continue
+		
+		if collision.get_collider().is_in_group("enemies"):
+			var enemy = collision.get_collider()
+			if Vector3.UP.dot(collision.get_normal()) > 0.1:
+				enemy.squash()
+				target_velocity.y = bounce_force
+				break
 	
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
