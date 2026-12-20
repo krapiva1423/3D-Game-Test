@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://drwln17jcka4p"]
+
+[ext_resource type="PackedScene" uid="uid://crdc4k4xcvjo2" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+lightmap_size_hint = Vector2i(614, 341)
+size = Vector3(60, 2, 60)
+
+[node name="Main" type="Node" unique_id=1573675839]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2009981081]
+transform = Transform3D(0.93440485, 0.13656262, -0.32899576, 0.056220725, 0.8554789, 0.5147767, 0.3517482, -0.49950624, 0.791686, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=414754560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1405490214]
+shape = SubResource("BoxShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1227345487]
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="Player" parent="." unique_id=964469131 instance=ExtResource("1_o5qli")]
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=2080061703]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=411920204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
+projection = 1
+size = 19.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1181195284]
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="HUD" unique_id=1552788895]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -324.0
+offset_right = 576.0
+grow_vertical = 0
+joystick_mode = 1
+joystick_size = 150.0
+tip_size = 75.0
+initial_offset_ratio = Vector2(0.39, 0.45)
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_forward"
+action_down = &"move_back"
