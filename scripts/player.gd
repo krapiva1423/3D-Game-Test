@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal got_hit
+
 @export var speed: float = 14
 @export var fall_acceleration: float = 75
 @export var jump_force: float = 20
@@ -7,8 +9,12 @@ extends CharacterBody3D
 
 @onready var player: CharacterBody3D = $"."
 @onready var pivot: Node3D = $Pivot
+@onready var enemy_detector: Area3D = $EnemyDetector
 
 var target_velocity: Vector3 = Vector3.ZERO
+
+func _ready():
+	enemy_detector.body_entered.connect(_on_enemy_detector_body_entered)
 
 func _physics_process(delta: float) -> void:
 	var direction: Vector3 = Vector3.ZERO
@@ -44,3 +50,11 @@ func _physics_process(delta: float) -> void:
 	
 	player.velocity = target_velocity
 	move_and_slide()
+
+func die():
+	got_hit.emit()
+	queue_free()
+	
+func _on_enemy_detector_body_entered(_body):
+	die()
+	
