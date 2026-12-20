@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u2kb7u528o1p" path="res://scenes/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://crdc4k4xcvjo2" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://j3c0pdjkgrwi" path="res://scenes/enemy.tscn" id="2_sugp2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(60, 2, 60)
@@ -16,8 +17,17 @@ albedo_color = Color(1, 0.48129183, 0.17209011, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_0wfyh"]
 material = SubResource("StandardMaterial3D_sugp2")
 
+[sub_resource type="Curve3D" id="Curve3D_0wfyh"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -17.026684, 0, -12.966992, 0, 0, 0, 0, 0, 0, 16.992151, 0, -12.981523, 0, 0, 0, 0, 0, 0, 16.944336, 0, 14.103528, 0, 0, 0, 0, 0, 0, -16.923857, 0, 14.032544),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
 [node name="Main" type="Node" unique_id=1573675839]
 script = ExtResource("1_0wfyh")
+enemy_scene = ExtResource("2_sugp2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2009981081]
 transform = Transform3D(0.93440485, 0.13656262, -0.32899576, 0.056220725, 0.8554789, 0.5147767, 0.3517482, -0.49950624, 0.791686, 0, 10, 0)
@@ -51,7 +61,7 @@ anchor_bottom = 1.0
 offset_top = -441.0
 offset_right = 715.0
 grow_vertical = 0
-joystick_mode = 1
+joystick_mode = 2
 joystick_size = 150.0
 tip_size = 75.0
 initial_offset_ratio = Vector2(0.39, 0.56)
@@ -62,18 +72,30 @@ action_down = &"move_back"
 
 [node name="Cylinders" type="Node3D" parent="." unique_id=1345938393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinders" unique_id=1997121533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 mesh = SubResource("CylinderMesh_0wfyh")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Cylinders" unique_id=2014739368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -1)
 mesh = SubResource("CylinderMesh_0wfyh")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Cylinders" unique_id=559030383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -29)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -28)
 mesh = SubResource("CylinderMesh_0wfyh")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Cylinders" unique_id=6251308]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
 mesh = SubResource("CylinderMesh_0wfyh")
+
+[node name="SpawnPath" type="Path3D" parent="." unique_id=2107627827]
+curve = SubResource("Curve3D_0wfyh")
+
+[node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath" unique_id=689986971]
+transform = Transform3D(0.00042696396, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, 0.00042696396, -17.026684, 0, -12.966992)
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1842478714]
+wait_time = 0.5
+autostart = true
