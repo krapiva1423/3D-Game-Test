@@ -8,6 +8,7 @@ extends Node
 @onready var virtual_joystick: VirtualJoystick = $HUD/VirtualJoystick
 @onready var jump_button: Button = $HUD/JumpButton
 @onready var jump_action = InputEventAction.new()
+@onready var score_label: Label = $HUD/Control/ScoreLabel
 
 func _ready() -> void:
 	viewport.set_size(Vector2i(1280, 720))
@@ -30,6 +31,7 @@ func _on_enemy_timer_timeout():
 	var player_position = player.position
 	enemy.initialize(enemy_spawn_location.position, player_position)
 	add_child(enemy)
+	enemy.squashed.connect(score_label._on_enemy_squashed.bind())
 
 func _on_player_got_hit():
 	enemy_timer.stop()
