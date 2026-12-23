@@ -1,7 +1,7 @@
 #!/bin/bash
 
 git add .
-echo Commit message: 
-read commit_name
-git commit -m "$commit_name"
+echo Type commit message: 
+read commit_message
+git commit -m "$commit_message"
 git push
