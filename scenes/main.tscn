@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://j3c0pdjkgrwi" path="res://scenes/enemy.tscn" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://bm2xhbyxijsn8" path="res://icon.svg" id="4_jyhfs"]
 [ext_resource type="Theme" uid="uid://beknfkgfw1tua" path="res://new_theme.tres" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://rw4th6sfyblu" path="res://scenes/score_label.gd" id="6_tefeu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
 size = Vector3(60, 2, 60)
@@ -109,6 +110,7 @@ theme_override_font_sizes/font_size = 40
 text = "Score: 0"
 resize_font_to_fit = true
 minimum_font_size = 40
+script = ExtResource("6_tefeu")
 
 [node name="Cylinders" type="Node3D" parent="." unique_id=1345938393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)

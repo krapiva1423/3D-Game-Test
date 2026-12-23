@@ -1,5 +1,6 @@
 #!/bin/bash
 
 git add .
-git commit -m "stuff"
+read commit_name
+git commit -m "$commit_name"
 git push
