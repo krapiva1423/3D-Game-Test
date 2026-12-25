@@ -14,6 +14,9 @@ size = Vector3(60, 2, 60)
 lightmap_size_hint = Vector2i(614, 341)
 size = Vector3(60, 2, 60)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+size = Vector2(1280, 720)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
 albedo_color = Color(1, 0.48129183, 0.17209011, 1)
 
@@ -112,6 +115,36 @@ resize_font_to_fit = true
 minimum_font_size = 40
 script = ExtResource("6_tefeu")
 
+[node name="Retry" type="ColorRect" parent="HUD" unique_id=1951103263]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4509804)
+
+[node name="RetryLabel" type="Label" parent="HUD/Retry" unique_id=1826319719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.25
+offset_top = -52.125
+offset_right = 312.25
+offset_bottom = 52.125
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press Enter to retry"
+resize_font_to_fit = true
+maximum_font_size = 1000
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="HUD/Retry" unique_id=2135455497]
+position = Vector2(640, 360)
+shape = SubResource("RectangleShape2D_tefeu")
+action = "ui_accept"
+
 [node name="Cylinders" type="Node3D" parent="." unique_id=1345938393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 15)
 visible = false
@@ -136,7 +169,7 @@ mesh = SubResource("CylinderMesh_0wfyh")
 curve = SubResource("Curve3D_0wfyh")
 
 [node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath" unique_id=689986971]
-transform = Transform3D(0.00042696364, 0, -0.9999991, 0, 1, 0, 0.9999991, 0, 0.00042696364, -17.026684, 0, -12.966992)
+transform = Transform3D(0.0004269636, 0, -0.99999905, 0, 1, 0, 0.99999905, 0, 0.0004269636, -17.026684, 0, -12.966992)
 
 [node name="EnemyTimer" type="Timer" parent="." unique_id=1842478714]
 wait_time = 0.5

@@ -9,10 +9,16 @@ extends Node
 @onready var jump_button: Button = $HUD/JumpButton
 @onready var jump_action = InputEventAction.new()
 @onready var score_label: Label = $HUD/Control/ScoreLabel
+@onready var retry_rect: ColorRect = $HUD/Retry
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept") and retry_rect.visible:
+		get_tree().reload_current_scene()
 
 func _ready() -> void:
 	viewport.set_size(Vector2i(1280, 720))
 	viewport.set_content_scale_size(Vector2i(1280, 720))
+	retry_rect.hide()
 	
 	jump_action.action = "jump"
 	jump_action.pressed = true
@@ -37,6 +43,7 @@ func _on_player_got_hit():
 	enemy_timer.stop()
 	virtual_joystick.hide()
 	jump_button.hide()
+	retry_rect.show()
 
 func _on_jump_button_button_down():
 	Input.parse_input_event(jump_action)
