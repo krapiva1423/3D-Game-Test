@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b8yq40jfq6kri"]
+
+[ext_resource type="Script" uid="uid://yie8nq4sljrq" path="res://scenes/toggle_controller.gd" id="1_kjcha"]
+[ext_resource type="Texture2D" uid="uid://sqwp2vxgwjbh" path="res://art/controller_on.png" id="2_cwut2"]
+
+[node name="ToggleController" type="Control" unique_id=1098306642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_kjcha")
+
+[node name="ToggleControllerButton" type="Button" parent="." unique_id=385520350]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 104.0
+offset_bottom = 184.0
+grow_horizontal = 0
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("2_cwut2")
+flat = true
+expand_icon = true

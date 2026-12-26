@@ -5,7 +5,7 @@ extends AudioStreamPlayer
 
 func _ready() -> void:
 	music_toggle_button.toggled.connect(_on_music_toggle_button_toggled)
-
+	
 func _on_music_toggle_button_toggled(toggled_on: bool):
 	if toggled_on:
 		music_player.stream_paused = true

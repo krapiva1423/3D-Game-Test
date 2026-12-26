@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 MusicPlayer="*uid://dmmtqwxd2d86p"
+ToggleController="*uid://b8yq40jfq6kri"
+Global="*uid://cr2f4gpqnrv80"
 
 [display]
 
@@ -245,3 +247,4 @@ jump={
 [rendering]
 
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
