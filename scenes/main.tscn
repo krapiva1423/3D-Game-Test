@@ -36,7 +36,7 @@ script = ExtResource("1_0wfyh")
 enemy_scene = ExtResource("2_sugp2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2009981081]
-transform = Transform3D(0.93440485, 0.13656262, -0.32899576, 0.07463132, 0.82804173, 0.55567706, 0.34830692, -0.5437807, 0.7635345, 0, 10, 0)
+transform = Transform3D(0.93440485, 0.1365626, -0.32899573, 0.23878607, 0.44521478, 0.8629976, 0.26432696, -0.8849486, 0.38340154, 0, 10, 0)
 shadow_enabled = true
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=414754560]
@@ -56,7 +56,7 @@ mesh = SubResource("BoxMesh_ig7tw")
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=411920204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.99987)
 projection = 1
 size = 19.0
 far = 200.0
@@ -96,26 +96,36 @@ expand_icon = true
 
 [node name="Control" type="Control" parent="HUD" unique_id=30784062]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
 offset_bottom = 40.0
+grow_horizontal = 2
 theme = ExtResource("5_tbgi4")
 
 [node name="ScoreLabel" type="Label" parent="HUD/Control" unique_id=2096376880]
-layout_mode = 0
-offset_left = 426.0
-offset_top = 114.0
-offset_right = 869.0
-offset_bottom = 312.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -163.0
+offset_top = 64.0
+offset_right = 163.0
+offset_bottom = 174.0
+grow_horizontal = 2
 theme = ExtResource("5_tbgi4")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Score: 0"
 resize_font_to_fit = true
 minimum_font_size = 40
+maximum_font_size = 200
 script = ExtResource("6_tefeu")
 
 [node name="Retry" type="ColorRect" parent="HUD" unique_id=1951103263]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -169,7 +179,7 @@ mesh = SubResource("CylinderMesh_0wfyh")
 curve = SubResource("Curve3D_0wfyh")
 
 [node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath" unique_id=689986971]
-transform = Transform3D(0.0004269636, 0, -0.99999905, 0, 1, 0, 0.99999905, 0, 0.0004269636, -17.026684, 0, -12.966992)
+transform = Transform3D(0.00042696318, 0, -0.99999803, 0, 1, 0, 0.99999803, 0, 0.00042696318, -17.026684, 0, -12.966992)
 
 [node name="EnemyTimer" type="Timer" parent="." unique_id=1842478714]
 wait_time = 0.5

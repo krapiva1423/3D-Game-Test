@@ -2,14 +2,16 @@ extends Node
 
 @export var enemy_scene: PackedScene
 
+@onready var virtual_joystick: VirtualJoystick = $HUD/VirtualJoystick
+@onready var jump_button: Button = $HUD/JumpButton
+@onready var score_label: Label = $HUD/Control/ScoreLabel
+@onready var retry_rect: ColorRect = $HUD/Retry
+@onready var is_on_mobile: bool = OS.get_name() == "Android"
 @onready var viewport: Viewport = get_viewport()
 @onready var player: CharacterBody3D = $Player
 @onready var enemy_timer: Timer = $EnemyTimer
-@onready var virtual_joystick: VirtualJoystick = $HUD/VirtualJoystick
-@onready var jump_button: Button = $HUD/JumpButton
 @onready var jump_action = InputEventAction.new()
-@onready var score_label: Label = $HUD/Control/ScoreLabel
-@onready var retry_rect: ColorRect = $HUD/Retry
+@onready var music_player: AudioStreamPlayer = MusicPlayer
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and retry_rect.visible:
@@ -20,16 +22,19 @@ func _ready() -> void:
 	viewport.set_content_scale_size(Vector2i(1280, 720))
 	retry_rect.hide()
 	
+	if not is_on_mobile:
+		virtual_joystick.hide()
+		jump_button.hide()
+	
 	jump_action.action = "jump"
 	jump_action.pressed = true
 	
 	
 	player.got_hit.connect(_on_player_got_hit)
 	enemy_timer.timeout.connect(_on_enemy_timer_timeout)
-	virtual_joystick.show()
 	jump_button.button_down.connect(_on_jump_button_button_down)
 	jump_button.button_up.connect(_on_jump_button_button_up)
-
+	
 func _on_enemy_timer_timeout():
 	var enemy = enemy_scene.instantiate()
 	var enemy_spawn_location = $SpawnPath/SpawnLocation
