@@ -22,9 +22,9 @@ func _ready() -> void:
 	viewport.set_content_scale_size(Vector2i(1280, 720))
 	retry_rect.hide()
 	
-	if not is_on_mobile:
-		virtual_joystick.hide()
-		jump_button.hide()
+	#if not is_on_mobile:
+	#	virtual_joystick.hide()
+	#	jump_button.hide()
 	
 	jump_action.action = "jump"
 	jump_action.pressed = true

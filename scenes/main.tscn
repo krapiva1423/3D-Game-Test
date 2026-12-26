@@ -117,9 +117,8 @@ offset_bottom = 174.0
 grow_horizontal = 2
 theme = ExtResource("5_tbgi4")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 80
 text = "Score: 0"
-resize_font_to_fit = true
 minimum_font_size = 40
 maximum_font_size = 200
 script = ExtResource("6_tefeu")
@@ -179,7 +178,7 @@ mesh = SubResource("CylinderMesh_0wfyh")
 curve = SubResource("Curve3D_0wfyh")
 
 [node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath" unique_id=689986971]
-transform = Transform3D(0.00042696318, 0, -0.99999803, 0, 1, 0, 0.99999803, 0, 0.00042696318, -17.026684, 0, -12.966992)
+transform = Transform3D(0.00042696306, 0, -0.9999978, 0, 1, 0, 0.9999978, 0, 0.00042696306, -17.026684, 0, -12.966992)
 
 [node name="EnemyTimer" type="Timer" parent="." unique_id=1842478714]
 wait_time = 0.5

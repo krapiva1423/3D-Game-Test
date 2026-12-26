@@ -6,10 +6,12 @@ signal got_hit
 @export var fall_acceleration: float = 75
 @export var jump_force: float = 20
 @export var bounce_force: float = 16
+@export var moving_animation_speed: float = 3
 
 @onready var player: CharacterBody3D = $"."
 @onready var pivot: Node3D = $Pivot
 @onready var enemy_detector: Area3D = $EnemyDetector
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var target_velocity: Vector3 = Vector3.ZERO
 
@@ -41,6 +43,9 @@ func _physics_process(delta: float) -> void:
 		direction = direction.normalized()
 		# Setting the basis property will affect the rotation of the node.
 		pivot.basis = Basis.looking_at(direction)
+		animation_player.speed_scale = moving_animation_speed
+	else:
+		animation_player.speed_scale = 1
 		
 	target_velocity.x = direction.x * speed
 	target_velocity.z = direction.z * speed
@@ -50,7 +55,8 @@ func _physics_process(delta: float) -> void:
 	
 	player.velocity = target_velocity
 	move_and_slide()
-
+	pivot.rotation.x = PI / 6 * velocity.y / jump_force
+	
 func die():
 	got_hit.emit()
 	queue_free()
